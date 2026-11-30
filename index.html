@@ -3,38 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài tập 23a - Game kiểm tra tốc độ</title>
+    <title>Bài tập 23a - Game kiểm tra tốc độ phản xạ</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
 <body>
-    <main class="page">
-        <h1>Game kiểm tra tốc độ phản xạ</h1>
-        <p class="subtitle">Click mục tiêu càng nhanh càng tốt!</p>
+    <div class="game-container" id="gameBox">
+        <h2>Game Kiểm Tra Tốc Độ Phản Xạ</h2>
 
-        <section class="scoreboard" aria-label="Thông tin trò chơi">
-            <p>Điểm số: <strong id="score">0</strong></p>
-            <p>Thời gian: <strong id="time">30</strong> giây</p>
-        </section>
+        <!-- Khu vực các nút chức năng bổ sung -->
+        <div class="top-controls">
+            <button id="btnBgColor">Đổi màu nền</button>
+            <button id="btnPlayer">Người chơi</button>
+        </div>
+        <p id="playerInfo" class="info-text"></p>
 
-        <section class="controls" aria-label="Điều khiển trò chơi">
-            <label for="duration">Thời lượng (giây):</label>
-            <input id="duration" type="number" min="1" step="1" value="30">
-            <button id="start-btn" type="button">Bắt đầu trò chơi</button>
-            <button id="color-btn" type="button">Đổi màu nền trò chơi ngẫu nhiên</button>
-            <button id="player-btn" type="button">Người chơi</button>
-        </section>
+        <!-- Khu vực chọn thời gian và điều khiển game -->
+        <div class="setup-controls">
+            <label for="timeSelect">Thời gian chơi:</label>
+            <select id="timeSelect">
+                <option value="10">10 giây</option>
+                <option value="15">15 giây</option>
+                <option value="30">30 giây</option>
+            </select>
+            <button id="btnStart">Bắt đầu chơi</button>
+        </div>
 
-        <p id="player-info" class="message" hidden></p>
-        <p id="validation-message" class="validation-message" role="alert" hidden></p>
+        <!-- Hiển thị thông số -->
+        <div class="stats">
+            <span>Thời gian còn lại: <strong id="timeLeft">10</strong>s</span>
+            <span>Điểm số: <strong id="score">0</strong></span>
+        </div>
 
-        <section id="arena" aria-label="Khu vực chơi">
-            <button id="target" type="button" aria-label="Mục tiêu" hidden></button>
-            <div id="game-over-msg" role="status" hidden>
-                <h2>Hết giờ!</h2>
-                <p>Tổng điểm của bạn: <strong id="final-score">0</strong></p>
-            </div>
-        </section>
-    </main>
+        <!-- Khu vực chơi (sân chơi) -->
+        <div class="play-area" id="playArea">
+            <div id="target"></div>
+        </div>
+
+        <!-- Thông báo kết quả khi hết giờ -->
+        <p id="resultMessage" class="result-text"></p>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
