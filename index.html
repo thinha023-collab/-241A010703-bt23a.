@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 23a - Game kiểm tra tốc độ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <h1>Game kiểm tra tốc độ phản xạ</h1>
+        <p class="subtitle">Click mục tiêu càng nhanh càng tốt!</p>
+
+        <section class="scoreboard" aria-label="Thông tin trò chơi">
+            <p>Điểm số: <strong id="score">0</strong></p>
+            <p>Thời gian: <strong id="time">30</strong> giây</p>
+        </section>
+
+        <section class="controls" aria-label="Điều khiển trò chơi">
+            <label for="duration">Thời lượng (giây):</label>
+            <input id="duration" type="number" min="1" step="1" value="30">
+            <button id="start-btn" type="button">Bắt đầu trò chơi</button>
+            <button id="color-btn" type="button">Đổi màu nền trò chơi ngẫu nhiên</button>
+            <button id="player-btn" type="button">Người chơi</button>
+        </section>
+
+        <p id="player-info" class="message" hidden></p>
+        <p id="validation-message" class="validation-message" role="alert" hidden></p>
+
+        <section id="arena" aria-label="Khu vực chơi">
+            <button id="target" type="button" aria-label="Mục tiêu" hidden></button>
+            <div id="game-over-msg" role="status" hidden>
+                <h2>Hết giờ!</h2>
+                <p>Tổng điểm của bạn: <strong id="final-score">0</strong></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
