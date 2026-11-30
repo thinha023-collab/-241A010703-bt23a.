@@ -1,0 +1,89 @@
+/* Thiết lập giao diện chung cho toàn bộ trang web */
+body {
+    font-family: Arial, sans-serif; /* Chọn phông chữ Arial không chân */
+    display: flex;                  /* Dùng Flexbox để căn giữa khung game */
+    justify-content: center;        /* Căn giữa theo chiều ngang */
+    align-items: center;            /* Căn giữa theo chiều dọc */
+    min-height: 100vh;              /* Chiều cao tối thiểu bằng 100% màn hình */
+    margin: 0;                      /* Xóa khoảng cách lề mặc định của trình duyệt */
+    background-color: #f0f2f5;      /* Đặt màu nền xám nhạt cho trang */
+    transition: background-color 0.3s; /* Hiệu ứng chuyển màu nền mượt trong 0.3 giây */
+}
+
+/* Khung chứa toàn bộ trò chơi */
+.game-container {
+    background-color: #ffffff;      /* Màu nền trắng cho khung chính */
+    padding: 20px;                  /* Khoảng cách đệm bên trong khung 20px */
+    border-radius: 12px;            /* Bo tròn 4 góc khung 12px */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Tạo bóng đổ nhẹ cho khung */
+    text-align: center;             /* Căn giữa văn bản bên trong */
+    width: 450px;                   /* Chiều rộng cố định của khung là 450px */
+}
+
+/* Định dạng chung cho tất cả các nút bấm */
+button {
+    padding: 8px 14px;              /* Khoảng đệm trên-dưới 8px, trái-phải 14px */
+    margin: 5px;                    /* Khoảng cách bên ngoài giữa các nút là 5px */
+    font-size: 14px;                /* Cỡ chữ 14px */
+    cursor: pointer;                /* Đổi con trỏ chuột thành hình bàn tay khi rê vào */
+    border: none;                   /* Xóa viền mặc định của nút */
+    border-radius: 6px;             /* Bo tròn góc nút 6px */
+    background-color: #007bff;      /* Màu nền xanh dương */
+    color: white;                   /* Màu chữ trắng */
+}
+
+/* Hiệu ứng khi di chuột vào nút bấm */
+button:hover {
+    background-color: #0056b3;      /* Đổi sang màu xanh đậm hơn khi rê chuột */
+}
+
+/* Định dạng khi nút bị khóa (vô hiệu hóa) */
+button:disabled, select:disabled {
+    background-color: #cccccc;      /* Đổi màu nền sang xám nhạt */
+    cursor: not-allowed;            /* Hiện biểu tượng cấm bấm */
+}
+
+/* Dòng hiển thị thông tin mã sinh viên */
+.info-text {
+    color: #d9534f;                 /* Màu chữ đỏ nổi bật */
+    font-weight: bold;              /* In đậm chữ */
+    min-height: 20px;               /* Giữ chiều cao cố định để không bị giật khung */
+}
+
+/* Thanh hiển thị thời gian và điểm số */
+.stats {
+    display: flex;                  /* Xếp thời gian và điểm nằm ngang hàng */
+    justify-content: space-around;  /* Chia đều khoảng cách hai bên */
+    margin: 15px 0;                 /* Cách trên và dưới 15px */
+    font-size: 18px;                /* Cỡ chữ lớn 18px cho dễ nhìn */
+}
+
+/* Khung sân chơi chứa mục tiêu click */
+.play-area {
+    position: relative;             /* Làm mốc tọa độ cho mục tiêu di chuyển bên trong */
+    width: 100%;                    /* Chiều rộng chiếm 100% khung chứa */
+    height: 300px;                  /* Chiều cao sân chơi 300px */
+    border: 2px solid #333333;      /* Viền đen dày 2px bao quanh sân chơi */
+    border-radius: 8px;             /* Bo góc sân chơi 8px */
+    background-color: #fafafa;      /* Nền trắng xám nhẹ bên trong sân */
+    overflow: hidden;               /* Ẩn phần dư nếu mục tiêu chạm sát mép */
+}
+
+/* Mục tiêu hình tròn để người chơi click vào */
+#target {
+    position: absolute;             /* Định vị tự do theo tọa độ top/left trong sân chơi */
+    width: 45px;                    /* Chiều rộng mục tiêu 45px */
+    height: 45px;                   /* Chiều cao mục tiêu 45px */
+    background-color: #ff4757;      /* Màu đỏ tươi nổi bật */
+    border-radius: 50%;             /* Bo tròn 50% để tạo thành hình tròn */
+    cursor: pointer;                /* Con trỏ hình bàn tay khi rê vào mục tiêu */
+    display: none;                  /* Ẩn mục tiêu đi khi chưa bấm nút Bắt đầu */
+}
+
+/* Dòng thông báo tổng kết điểm khi hết giờ */
+.result-text {
+    font-size: 18px;                /* Cỡ chữ 18px */
+    font-weight: bold;              /* In đậm chữ */
+    color: #28a745;                 /* Màu xanh lá cây */
+    margin-top: 15px;               /* Cách phía trên 15px */
+}
